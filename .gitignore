@@ -1,0 +1,19 @@
+# secrets and personal data
+.env
+data/
+*.db
+*.log
+# reference material that can't be redistributed
+*.pdf
+reference/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# editors / desktop
+.vscode/
+.idea/
+.directory
+_site/
+.ruff_cache/

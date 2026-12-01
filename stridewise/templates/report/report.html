@@ -1,0 +1,39 @@
+{#- The daily report. Built by report.py into a static file; `view()` there supplies every value. -#}
+{% extends "base.html" %}
+{% from "_macros.html" import callout, badge, kst, kpi, kpi_grid, meter, num, table, empty, ICON %}
+{% block title %}Stridewise · Daily Report{% endblock %}
+{% block head %}<script src="{{ assets }}plotly.min.js"></script>{% endblock %}
+{% block sub %}{{ ctx.today.strftime("%A, %B %d, %Y") }} · data through {{ last_sync.strftime("%b %d") }} · generated {{ generated.strftime("%I:%M %p") }}{% endblock %}
+
+{% macro chart(name) -%}
+<div id="{{ charts[name].id }}" class="chart" style="height:{{ charts[name].height }}px;width:100%"></div>
+{%- endmacro %}
+
+{% block content %}
+{% include "report/_top.html" %}
+{% include "report/_week.html" %}
+<section id="scorecard"><h2>Scorecard: where you're strong and what to improve</h2>
+{% include "report/_scorecard.html" %}
+</section>
+{% include "report/_health.html" %}
+{% include "report/_sleep.html" %}
+{% include "report/_running.html" %}
+{% include "report/_body.html" %}
+<section id="data"><h2>Data confidence</h2>
+<p class="intro">How much data each part of the report is based on. A number based on little data is less certain.</p>
+{% call table(["Input", "Coverage", "Status", "Affects"]) %}
+{% for name, value, lv, why in ins.quality %}
+<tr><td>{{ name }}</td><td>{{ num(value) }}</td><td>{{ badge(lv, "OK" if lv == "good" else "thin" if lv == "warning" else "missing") }}</td><td><span class="small">{{ why }}</span></td></tr>
+{% endfor %}
+{% endcall %}
+</section>
+
+<footer>Stridewise · generated on your own server from your Garmin Connect Personal API data. Training logic follows the
+methods in Jack Daniels' <i>Daniels' Running Formula</i>: VDOT paces, intensity limits, training phases and progression.
+Not affiliated with Garmin or Daniels. Health signals are not medical advice.</footer>
+{% endblock %}
+
+{% block scripts %}
+<script>window.FIGS={{ figs_json | safe }};</script>
+<script src="{{ assets }}report.js"></script>
+{% endblock %}

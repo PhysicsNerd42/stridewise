@@ -1,0 +1,46 @@
+# Default settings, copied to data/config.yaml on first run. Edit them on the Goals page.
+
+# metric (km, kg) or imperial (miles, lb)
+units: metric
+
+# Time zone, e.g. Europe/London. Blank = TZ from compose.yaml.
+timezone: ""
+
+# First date to download. auto = the earliest date Garmin has data for.
+history_start: auto
+
+# Optional VDOT (e.g. 45) from a recent race, used instead of the heart-rate estimate.
+vdot_override: null
+
+goals:
+  # Goal weight in kg or lb (matching units). null = hold your current weight.
+  weight: null
+  weight_loss_per_week: 0.25
+  race:
+    # null date = no race block, base building only.
+    name: Half Marathon
+    distance_km: 21.0975
+    date: null
+  # Start of the race block. null = 12 weeks before the race.
+  base_phase_end: null
+
+schedule:
+  # Days you run with a club or group (optional). The plan doesn't set these sessions; it reads
+  # what you ran and plans around it.
+  group_days: []
+  # Your own runs in priority order: one long, the rest easy.
+  own_run_days: {Sun: long, Wed: easy, Fri: easy, Tue: easy, Mon: easy}
+  # Threshold (T) session day in the race block.
+  quality_day: Wed
+  run_days_target: 4        # runs per week right now (own runs + group runs)
+  run_days_goal: 5          # where you want to build to
+  strength_days_target: 2   # bodyweight strength sessions per week
+  strength_days: {Mon: B, Wed: A, Fri: C}   # B upper/core, A legs, C light power
+
+equipment: [bodyweight]
+
+sync:
+  refresh_recent_days: 7        # re-download the last N days each sync (Garmin finalizes data late)
+  download_activity_files: true # original FIT files, for heart-rate drift analysis
+  request_pause_s: 1.0          # seconds between API calls
+  daily_time: "06:30"           # when the server syncs and rebuilds the report each day (local time)

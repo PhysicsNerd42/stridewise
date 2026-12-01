@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import callout, flashes %}
+{% block title %}Welcome · Stridewise{% endblock %}
+{% block heading %}Welcome to Stridewise{% endblock %}
+{% block content %}
+{{ flashes(None, status.last_error) }}
+<p class="intro">No report yet. Three steps to your first one:</p>
+<div class="grid callouts">
+{% if key %}{{ callout("good", "Garmin API key", "Found in .env.") }}
+{% else %}{{ callout("info", "Garmin API key", "Not set. Add GARMIN_API_KEY to .env (the README explains how to create one), then restart the container.") }}{% endif %}
+<div class="card callout good"><div class="t"><span class="ic">✓</span><span>Goals</span></div>
+  <div class="b">Defaults are in place. Review them on the <a href="/settings">Goals page</a> before the first build.</div></div>
+<div class="card callout info"><div class="t"><span class="ic">→</span><span>First download</span></div>
+  <div class="b">Press <b>Refresh</b>. The first download fetches all your history and can take 10–30 minutes.
+  After that, it syncs automatically once a day.</div></div>
+</div>
+{% endblock %}

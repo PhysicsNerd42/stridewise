@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, num, table %}
+{% block title %}All reports · Stridewise{% endblock %}
+{% block heading %}All reports{% endblock %}
+{% block sub %}<a href="/">Latest report →</a>{% endblock %}
+{% block content %}
+{% call table(["Date", "Health", "Readiness", "HRV 7d", "Sleep", "Weight (" ~ u.wt ~ ")", "VDOT"]) %}
+{% for r in rows %}
+<tr><td><a href="{{ r.href }}">{{ r.date }}</a></td><td>{{ badge(r.level, r.status) }}</td><td>{{ num(r.readiness) }}</td>
+<td>{{ num(r.hrv) }}</td><td>{{ num(r.sleep) }}</td><td>{{ num(r.weight) }}</td><td>{{ num(r.vdot) }}</td></tr>
+{% endfor %}
+{% endcall %}
+{% endblock %}

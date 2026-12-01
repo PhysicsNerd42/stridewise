@@ -1,0 +1,68 @@
+{#- Small building blocks shared by the report and the web pages. -#}
+{% set ICON = {"good": "✓", "warning": "!", "serious": "▲", "critical": "✕", "info": "→"} %}
+{% set BADGE_TEXT = {"good": "Good", "warning": "Needs work", "serious": "Priority", "critical": "Alert", "info": "Info"} %}
+
+{% macro kst(level) -%}
+<span class="kst {{ level }}">{{ ICON[level] }}</span>
+{%- endmacro %}
+
+{% macro badge(level, text=None) -%}
+<span class="badge {{ level }}"><span class="ic">{{ ICON[level] }}</span>{{ text or BADGE_TEXT[level] }}</span>
+{%- endmacro %}
+
+{% macro callout(level, title, body=None) -%}
+<div class="card callout {{ level }}">
+  <div class="t"><span class="ic">{{ ICON[level] }}</span><span>{{ title }}</span></div>
+  {%- if body is not none %}<div class="b">{{ body }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro meter(m) -%}
+<div class="meter"><span style="width:{{ m.width }}%;background:{{ m.color }}"></span></div>
+{%- endmacro %}
+
+{% macro num(value) -%}
+<span class="num">{{ value }}</span>
+{%- endmacro %}
+
+{#- A KPI tile: label + status dot, big value with unit, optional sparkline/meter, note, time span. -#}
+{% macro kpi(k) -%}
+<div class="card kpi">
+  <div class="kh"><span class="k">{{ k.label }}</span>
+    {%- if k.get("level") %}<span class="kst {{ k.level }}" title="{{ k.level }}">{{ ICON[k.level] }}</span>{% endif %}</div>
+  <div class="kv">{{ k.value }}{% if k.get("unit") %}<small> {{ k.unit }}</small>{% endif %}</div>
+  {%- if k.get("svg") %}{{ k.svg }}{% endif %}
+  {%- if k.get("meter") %}{{ meter(k.meter) }}{% endif %}
+  <div class="n">{{ k.sub }}</div>
+  {%- if k.get("span") %}<div class="ksp">{{ k.span }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro kpi_grid(items) -%}
+<div class="grid kpis">{% for k in items %}{{ kpi(k) }}{% endfor %}</div>
+{%- endmacro %}
+
+{#- A table: headers plus a caller block that renders the <tr> rows. -#}
+{% macro table(headers, cls="") -%}
+<div class="tablewrap"><table class="{{ cls }}"><thead><tr>
+  {%- for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{{ caller() }}</tbody></table></div>
+{%- endmacro %}
+
+{% macro empty(text="Not enough history yet.") -%}
+<p class="small">{{ text }}</p>
+{%- endmacro %}
+
+{#- Web pages: a labelled form row with help text under the control. -#}
+{% macro field(label, help) -%}
+<div class="field"><label>{{ label }}</label><div>{{ caller() }}<div class="help">{{ help }}</div></div></div>
+{%- endmacro %}
+
+{% macro select(name, options, current) -%}
+<select name="{{ name }}">{% for value, text in options %}<option value="{{ value }}"{% if current|string == value %} selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+{%- endmacro %}
+
+{% macro flashes(flash, error) -%}
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="flash err">{{ error }}</div>{% endif %}
+{%- endmacro %}

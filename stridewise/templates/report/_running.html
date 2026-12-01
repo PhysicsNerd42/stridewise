@@ -1,0 +1,42 @@
+<section id="running"><h2>Running fitness (Daniels)</h2>
+<h3>Your training paces · VDOT {{ vdot.value }}</h3>
+<div class="grid paces">
+{% for p in paces %}
+<div class="card pace" style="--zc:{{ p.color }}"><div class="kh"><span class="k">{{ p.name }}</span><span class="zone">{{ p.zone }}</span></div>
+  <div class="kv">{{ p.value }}<small> {{ p.unit }}</small></div><div class="n">{{ p.alt }}</div><div class="why">{{ p.why }}</div></div>
+{% endfor %}
+</div>
+<p class="intro" style="margin-top:10px">VDOT source: {{ vdot.source }}. HR-based estimate {{ vdot.hr }}, best hard effort
+{{ vdot.effort }}. Race a 5K or 10K all-out (or set a VDOT override on the {% if static_site|default(false) %}Goals page{% else %}<a href="/settings">Goals page</a>{% endif %}) for the most accurate paces.</p>
+<h3>Race equivalents</h3>
+<div class="grid kpis">
+{% for r in race_equivalents %}
+<div class="card kpi"><div class="kh"><span class="k">{{ r.name }}</span></div><div class="kv">{{ r.now }}</div>
+  <div class="n">With VDOT +3: <b>{{ r.plus3 }}</b></div></div>
+{% endfor %}
+</div>
+<p class="intro" style="margin-top:10px">Daniels: re-evaluate VDOT no more often than every 3–4 weeks. Train at current fitness, not goal fitness.</p>
+<div class="grid charts" style="margin-top:12px">
+{% for c in ["vdot", "eff", "vol", "zones", "decouple"] %}<div class="card">{{ chart(c) }}</div>{% endfor %}
+</div>
+{% if proj %}
+<p class="small">Race-calibrated fitness: VDOT <b>{{ "%.1f"|format(proj.vdot) }}</b> ({{ "%+.1f"|format(proj.change) }} since
+{{ proj.race_name[:40] }}, {{ proj.race_date.strftime("%b %d") }}) → half marathon ≈ <b>{{ proj.half }}</b>.
+This is your heart-rate-based training trend shifted to match your last race, so it moves between races.</p>
+{% endif %}
+<h3>Race history</h3>
+{% if races %}
+{% call table(["Date", "Race", u.dist_long.capitalize(), "Time", "Pace", "HR", "VDOT"]) %}
+{% for x in races %}
+<tr><td>{{ x.date }}</td><td>{{ x.name }}</td><td>{{ num(x.dist) }}</td><td>{{ num(x.time) }}</td><td>{{ num(x.pace) }}</td><td>{{ num(x.hr) }}</td><td>{{ num(x.vdot) }}</td></tr>
+{% endfor %}
+{% endcall %}
+{% else %}{{ empty("No races tagged yet.") }}{% endif %}
+<h3>Recent runs</h3>
+{% call table(["Date", "Run", u.dist_long.capitalize(), "Pace", "HR", "Classified as", "Pts", "VDOT"]) %}
+{% for x in runs %}
+<tr><td>{{ x.date }}</td><td>{{ x.name }}</td><td>{{ num(x.dist) }}</td><td>{{ num(x.pace) }}</td><td>{{ num(x.hr) }}</td>
+<td>{{ x.session }}</td><td>{{ num(x.points) }}</td><td>{{ num(x.vdot) if x.vdot else "–" }}</td></tr>
+{% endfor %}
+{% endcall %}
+</section>

@@ -1,0 +1,15 @@
+services:
+  stridewise:
+    # Use a version tag (e.g. :1.0) instead of latest to stay on one version.
+    image: ghcr.io/physicsnerd42/stridewise:latest
+    container_name: stridewise
+    restart: unless-stopped
+    user: "1000:1000"   # your user and group IDs (id -u, id -g), so you own the files in ./data
+    env_file: .env      # API keys and the dashboard password
+    environment:
+      TZ: America/New_York            # your time zone
+      CLAUDE_MODEL: claude-opus-5-5   # model for the coach's note (needs ANTHROPIC_API_KEY)
+    ports:
+      - "8000:8000"   # change the first number to use another port
+    volumes:
+      - ./data:/data  # database, settings and reports; back this folder up

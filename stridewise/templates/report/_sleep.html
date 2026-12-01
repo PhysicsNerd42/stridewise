@@ -1,0 +1,32 @@
+<section id="sleep"><h2>Sleep</h2>
+<div class="grid callouts">
+{% for area, rating, advice in ctx.sleep.weak %}{{ callout("warning", area ~ ": " ~ rating, advice) }}{% else %}{{ callout("good", "No sleep sub-score is consistently weak.") }}{% endfor %}
+</div>
+<h3>What moves your sleep score (your last 120 nights)</h3>
+<p class="intro">Difference in average sleep score on nights after each situation vs. nights without it. Negative = worse sleep.
+These are associations from your own data.</p>
+{% if sleep_drivers %}
+{% call table(["Situation", "Sleep score Δ", "HRV Δ", "Nights", "What to try"]) %}
+{% for x in sleep_drivers %}
+<tr><td>{{ x.factor }}</td><td>{{ num(x.diff) }}</td><td>{{ num(x.hrv) if x.hrv else "–" }}</td><td>{{ num(x.n) }}</td>
+<td>{% if x.advice %}{{ x.advice }}{% else %}<span class="small">No penalty in your data. Nothing to change here.</span>{% endif %}</td></tr>
+{% endfor %}
+{% endcall %}
+{% else %}{{ empty() }}{% endif %}
+<div class="grid charts" style="margin-top:12px">
+{% for c in ["score", "stages", "bed"] %}<div class="card">{{ chart(c) }}</div>{% endfor %}
+</div>
+{% set br = ctx.breath %}
+<h3 id="breathing">Breathing &amp; blood oxygen (screening)</h3>
+<div class="grid callouts">{{ callout(br.level, br.headline, br.body) }}</div>
+{% if breath_tiles is none %}{{ empty("No sleep data yet.") }}{% else %}{{ kpi_grid(breath_tiles) }}{% endif %}
+<div class="grid charts" style="margin-top:12px">
+{% for c in ["spo2n", "spo2t"] %}<div class="card">{{ chart(c) }}</div>{% endfor %}
+</div>
+<p class="intro" style="margin-top:10px">How to read this: Garmin's <b>breathing variations</b> flag is its own screen for
+irregular breathing in sleep. The <b>single lowest reading</b> is often an artifact (lying on your arm, a loose strap), so the
+<b>hourly averages</b> matter more: a low that lasts hours is real, a low that vanishes in the hourly average usually isn't.
+Hourly averages also smooth out the brief dips that define sleep apnea, so this can raise a flag but can't rule it out.
+{{ breath_gap }}
+Not medical advice: snoring, gasping, morning headaches or daytime sleepiness are reasons to ask for a sleep test whatever this shows.</p>
+</section>

@@ -1,0 +1,30 @@
+<section id="body"><h2>Weight &amp; nutrition</h2>
+<p class="intro">{{ weight_intro }}</p>
+{{ kpi_grid(body_tiles) }}
+<div class="grid two" style="margin-top:12px">
+  <div class="card">{{ chart("weight") }}</div>
+  <div class="grid callouts" style="grid-template-columns:1fr;align-content:start">
+    {{ callout("info", "Carbs around training", "30–60 g in the 2–3 h before a hard workout, and carbs + protein after.") }}
+    {% for n in ctx.body.notes %}{{ callout("warning", "Heads-up", n) }}{% endfor %}
+  </div>
+</div>
+<div class="grid charts" style="margin-top:12px">
+{% for c in ["kcal", "prot"] %}<div class="card">{{ chart(c) }}</div>{% endfor %}
+</div>
+</section>
+
+<section id="strength"><h2>Strength (bodyweight only)</h2>
+<div class="grid two">
+  <div class="card"><ul class="small">{% for x in principles %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  <div class="card">{{ chart("strength") }}</div>
+</div>
+<div class="grid two" style="margin-top:12px">
+{% for s in sessions %}
+<div class="card"><h3 style="margin-top:0">{{ s.name }} <span class="small">~{{ s.minutes }} min</span></h3>
+{% call table(["Exercise (progression →)", "Sets × reps"]) %}
+{% for exercise, reps in s["items"] %}<tr><td>{{ exercise }}</td><td>{{ num(reps) }}</td></tr>{% endfor %}
+{% endcall %}
+</div>
+{% endfor %}
+</div>
+</section>

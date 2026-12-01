@@ -1,0 +1,9 @@
+{#- Links and Refresh need the web server; a static copy of the report (a file, or the online demo) keeps only the theme toggle. -#}
+<nav class="nav">
+  {% if not static_site|default(false) %}
+  <a href="/">Today</a><a href="/checkin">Check in</a><a href="/settings">Goals</a><a href="/history">History</a>
+  <button class="primary" id="refresh" title="Download new Garmin data and rebuild this page">Refresh</button>
+  {% endif %}
+  <button class="theme" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">◐</button>
+  <span class="jobmsg" id="jobmsg"></span>
+</nav>

@@ -1,0 +1,16 @@
+<div class="ssum">{% for k, n, name in score.counts %}<span class="scount {{ k }}">{{ kst(k) }}<b>{{ n }}</b> {{ name }}</span>{% endfor %}</div>
+<div class="grid sgroups">
+{% for g in score.groups %}
+<div class="card sgroup" style="--gc:{{ g.color }}">
+  <div class="sgh"><span class="sgt">{{ g.name }}</span><span class="sgc">{{ kst(g.worst) }}{{ g.tally }}</span></div>
+  {% for s in g.rows %}
+  <div class="srow {{ s.level }}">{{ kst(s.level) }}
+    <div class="srm"><div class="srn">{{ s.metric }}</div>
+      {%- if s.level != "good" %}<div class="sra">→ {{ s.action }}</div>{% endif %}
+      <details><summary>Why it matters</summary>{{ s.why }}{% if s.level == "good" %}<div class="sra2">Tip: {{ s.action }}</div>{% endif %}</details></div>
+    <div class="srv"><span>{{ s.value }}</span>{% if s.trend and s.trend != "–" %}<span class="srt">{{ s.trend }}</span>{% endif %}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+</div>

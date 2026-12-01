@@ -1,0 +1,17 @@
+<section id="health"><h2>Health &amp; recovery</h2>
+<p class="intro">The sick indicator compares last night with <b>your own</b> normal (median of days 4–35 ago). A rise in
+breathing rate, resting/sleeping heart rate and a drop in HRV often show up 1–3 days before you feel ill. Mornings after hard
+sessions are discounted. It's an early warning and can't diagnose anything.</p>
+<p class="intro">The overnight signal tiles are at the top of the report.</p>
+<details class="tbl"><summary>Signals as a table</summary>
+{% call table(["Signal (last night)", "Value", "Your normal", "Difference", "Status"]) %}
+{% for x in signals %}
+<tr><td>{{ x.label }}</td><td>{{ num(x.value) if x.value else "–" }}</td><td>{{ num(x.baseline) }}</td>
+<td>{% if x.diff %}{{ num(x.diff) }} <span class="small">{{ x.sd }}</span>{% else %}–{% endif %}</td><td>{{ badge(x.level, x.status) }}</td></tr>
+{% endfor %}
+{% endcall %}
+</details>
+<div class="grid charts" style="margin-top:12px">
+{% for c in ["sick", "rhr", "hrv", "resp", "shr", "bb", "load"] %}<div class="card">{{ chart(c) }}</div>{% endfor %}
+</div>
+</section>

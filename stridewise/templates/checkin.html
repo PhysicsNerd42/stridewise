@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import flashes %}
+{% block title %}Check in · Stridewise{% endblock %}
+{% block heading %}Check in · {{ day.strftime("%a %b %d") }}{% endblock %}
+{% block content %}
+{{ flashes(flash, error) }}
+<p class="intro">It takes 30 seconds. What you report overrides the watch: a cold changes today's plan to rest or an
+easy run, and the plan stays easy for as many days as you were sick.</p>
+<form method="post">
+<div class="card">
+  {% for name, (question, lo, hi, lo_label, hi_label) in fields.items() %}
+  {% set value = current[name] %}
+  <div class="field"><label>{{ question }}</label><div>
+    <div class="scale">
+      {% for v in range(lo, hi + 1) %}<label><input type="radio" name="{{ name }}" value="{{ v }}"{% if value == v %} checked{% endif %}>{{ v }}</label>{% endfor %}
+      <label><input type="radio" name="{{ name }}" value=""{% if value is none %} checked{% endif %}>skip</label>
+    </div>
+    <div class="help">{{ lo }} = {{ lo_label }} · {{ hi }} = {{ hi_label }}</div>
+  </div></div>
+  {% endfor %}
+  <div class="field"><label>Any symptoms?</label><div>
+    {% for key, text in sick_help.items() %}<label><input type="radio" name="sick" value="{{ key }}"{% if current.sick == key %} checked{% endif %}>{{ text }}</label><br>{% endfor %}
+    <div class="help">The "neck check": symptoms only above the neck usually allow easy running; anything below the neck means no running today.</div>
+  </div></div>
+  <div class="field"><label>Note</label><div>
+    <textarea name="note" maxlength="500" placeholder="e.g. slept badly, work deadline">{{ current.note or "" }}</textarea>
+  </div></div>
+</div>
+<button class="save">Save check-in</button>
+</form>
+{% endblock %}

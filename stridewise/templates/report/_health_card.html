@@ -1,0 +1,8 @@
+<div class="card hcard glow-{{ health.glow }}">
+  <div class="kh"><span class="k">Health tank</span>{{ kst(health.glow) }}</div>
+  {{ health.gauge }}
+  <div class="hv"><span class="big">{{ health.now }}%</span><span class="hw">{{ health.word }}</span></div>
+  <div class="n">Yesterday {{ health.prev }} <span class="delta {{ health.glow }}">{{ health.delta }}</span> · strain {{ health.strain }}
+    {%- if health.top_signal %} · top signal: {{ health.top_signal }}{% endif %}
+    {%- if health.low_data %} · <b>low data: {{ health.low_data }} signals</b>{% endif %}</div>
+</div>

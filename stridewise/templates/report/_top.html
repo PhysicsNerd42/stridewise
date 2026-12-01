@@ -1,0 +1,48 @@
+<section id="top">
+<div class="grid dash">
+  {% include "report/_health_card.html" %}
+  <div class="card rcard">
+    <div class="kh"><span class="k">Readiness</span>{{ kst(ready.level) }}</div>
+    <div class="rrow">{{ ready.ring }}<div class="rparts">
+      {% for p in ready.parts %}
+      <div class="pb" title="{{ p.note }}"><span class="pl">{{ p.name }}</span><span class="pt"><span style="width:{{ p.width }}%;background:{{ p.color }}"></span></span><span class="pv">{{ p.value }}</span></div>
+      {% endfor %}
+    </div></div>
+    <div class="n"><b>{{ ready.label }}</b></div>
+  </div>
+  <div class="side">
+    <div class="card tile status {{ 'good' if today.done else 'info' }}"><div class="k">Today · {{ today.dow }}</div>
+      <div class="v" style="font-size:19px">{{ today.title }}</div><div class="n">{{ today.note }}</div>
+      <div class="wstrip">{% for d in today.strip %}<div class="wd {{ d.state }}" title="{{ d.title }}">{{ d.dow }}<i></i></div>{% endfor %}</div></div>
+    {% if feel %}
+    <div class="card tile status {{ feel.level }}"><div class="k">How you feel</div>
+      <div class="v">{{ feel.score }}<span class="small">/100</span></div><div class="n">{{ feel.note }}</div></div>
+    {% else %}
+    <div class="card tile"><div class="k">How you feel</div><div class="v" style="font-size:19px">Not logged</div>
+      <div class="n">{% if static_site|default(false) %}Check in each morning{% else %}<a href="/checkin">Check in now →</a>{% endif %}</div></div>
+    {% endif %}
+  </div>
+</div>
+<div class="rowlbl">Recovery</div>{{ kpi_grid(kpis.recovery) }}
+<div class="rowlbl">Overnight signals vs your normal</div>{{ kpi_grid(kpis.signals) }}
+<div class="rowlbl">Training &amp; body</div>{{ kpi_grid(kpis.training) }}
+{% if ctx.changes %}
+<div class="changes"><span class="small" style="align-self:center">Since yesterday:</span>
+  {%- for label, before, now, direction in ctx.changes %}<span class="chg {{ direction }}">{{ label }} <b>{{ before }} → {{ now }}</b></span>{% endfor %}</div>
+{% endif %}
+{% if note %}
+<h2>Coach’s note</h2>
+<div class="note">
+  {% for kind, content in note %}
+  {% if kind == "ul" %}<ul>{% for item in content %}<li>{{ item }}</li>{% endfor %}</ul>{% else %}<p>{{ content }}</p>{% endif %}
+  {% endfor %}
+  <div class="small" style="margin-top:8px">Written by Claude from this report's numbers.</div>
+</div>
+{% endif %}
+<h2>Biggest points today</h2>
+<div class="grid callouts">{% for c in ins.callouts[:7] %}{{ callout(c.level, c.title, c.body) }}{% endfor %}</div>
+</section>
+
+<section id="last24"><h2>Last 24 hours</h2>
+<div class="grid callouts">{% for c in ins.last24 %}{{ callout(c.level, c.title, c.body) }}{% endfor %}</div>
+</section>

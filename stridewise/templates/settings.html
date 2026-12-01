@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, select, flashes %}
+{% block title %}Goals · Stridewise{% endblock %}
+{% block heading %}Goals &amp; schedule{% endblock %}
+{% block content %}
+{{ flashes(flash, error) }}
+<p class="intro">These settings shape your weekly plan, your calorie and protein targets, and the coach's note. They're
+saved to <code>data/config.yaml</code>, and the report rebuilds as soon as you save.</p>
+<form method="post">
+<input type="hidden" name="units_before" value="{{ units }}">
+
+<div class="card"><h3 style="margin-top:0">Units</h3>
+{% call field("Units", "Distances, paces and weights everywhere in the dashboard. Switching converts your saved weight goal.") %}
+{{ select("units", [("metric", "Metric (km, kg)"), ("imperial", "Imperial (miles, lb)")], units) }}
+{% endcall %}
+</div>
+
+<div class="card"><h3 style="margin-top:0">Goal race</h3>
+{% call field("Race name", "Shown on the plan, e.g. “City Half Marathon”.") %}
+<input name="race_name" value="{{ race.get('name') or '' }}">
+{% endcall %}
+{% call field("Distance", "Used for race-time predictions. Pick Custom and enter kilometres for anything else.") %}
+{{ select("race_distance", distance_options, distance) }}
+<input name="race_km" size="6" placeholder="km" value="{{ km if distance == 'custom' else '' }}">
+{% endcall %}
+{% call field("Race date", "Leave blank if you're not training for a race. The plan then stays in base building: mostly easy running with strides and one long run a week.") %}
+<input type="date" name="race_date" value="{{ race.get('date') or '' }}">
+{% endcall %}
+{% call field("Race block starts", "Optional. Before this date you build an aerobic base; after it, the plan adds a weekly threshold (T) session and long runs with marathon-pace finishes. Blank = 12 weeks before the race.") %}
+<input type="date" name="base_phase_end" value="{{ goals.get('base_phase_end') or '' }}">
+{% endcall %}
+</div>
+
+<div class="card"><h3 style="margin-top:0">Weekly schedule</h3>
+{% call field("Group runs", "Tick this if you run with a club, a running group or a friend on fixed days. The plan doesn't prescribe those sessions; it reads what you actually did afterwards and adjusts the rest of your week so hard days don't stack.") %}
+<label><input type="checkbox" name="has_group" value="1" id="has_group"{% if has_group %} checked{% endif %}> I run with a club or group on some days</label>
+{% endcall %}
+{% call field("Running days", "Own run: the plan tells you what to run. Long run: your one long run of the week. Group run (if ticked above): a session someone else plans.") %}
+<div class="days">
+  {% for d in days %}<div>{{ dow_long[d.dow][:3] }}{{ select("role_" ~ d.dow, roles, d.role) }}</div>{% endfor %}
+</div>
+{% endcall %}
+{% call field("Threshold day", "During the race block, this own-run day becomes your threshold (T) session. Pick a day that isn't next to your long run or a hard group run.") %}
+{{ select("quality_day", [("", "Automatic")] + own_easy, sch.get("quality_day") or "") }}
+{% endcall %}
+{% call field("Runs per week goal", "Where you want to build to. Once your current schedule feels routine for 3 weeks, the plan suggests adding a day.") %}
+<input type="number" name="run_days_goal" min="1" max="7" value="{{ sch.get('run_days_goal') or '' }}">
+{% endcall %}
+{% call field("Strength days", "Bodyweight sessions, 20–30 min each. A = legs (right after an easy run), B = upper body and core (the day after the long run), C = light power (never the day before a hard run). Leave all blank to hide strength.") %}
+<div class="days">
+  {% for d in days %}<div>{{ dow_long[d.dow][:3] }}{{ select("strength_" ~ d.dow, strength_options, d.strength) }}</div>{% endfor %}
+</div>
+{% endcall %}
+</div>
+
+<div class="card"><h3 style="margin-top:0">Body</h3>
+{% call field("Goal weight (" ~ u.wt ~ ")", "Optional. Blank = no weight goal: calorie targets aim to keep your weight steady.") %}
+<input type="number" step="0.1" name="weight" value="{{ goals.get('weight') or '' }}">
+{% endcall %}
+{% call field("Rate (" ~ u.wt ~ " / week)", "How fast to lose. About 0.5% of body weight a week (roughly 0.25 kg or 0.5 lb for most people) is gentle enough to keep training quality and muscle.") %}
+<input type="number" step="0.05" min="0" max="2" name="weight_rate" value="{{ goals.get('weight_loss_per_week') or '' }}">
+{% endcall %}
+</div>
+
+<div class="card"><h3 style="margin-top:0">Advanced</h3>
+{% call field("VDOT override", "Optional. VDOT is Daniels' fitness number; it sets every training pace. Stridewise estimates it from your runs and heart rate. If you have a recent all-out race result, enter the VDOT from it here for more accurate paces.") %}
+<input type="number" step="0.1" name="vdot_override" value="{{ s.get('vdot_override') or '' }}">
+{% endcall %}
+{% call field("Time zone", "Blank = the TZ value from .env. Decides where your day starts and when the daily sync runs.") %}
+<input name="timezone" placeholder="America/New_York" value="{{ s.get('timezone') or '' }}">
+{% endcall %}
+{% call field("Daily sync time", "When the server downloads new data and rebuilds the report each day. Pick a time after you usually wake, so last night's sleep is included.") %}
+<input type="time" name="daily_time" value="{{ daily_time }}">
+{% endcall %}
+</div>
+<button class="save">Save goals</button>
+</form>
+<script>
+// Hide the "Group run" choice unless group runs are ticked.
+(function(){
+  const box=document.getElementById('has_group');
+  function sync(){document.querySelectorAll('select[name^="role_"] option[value="group"]').forEach(o=>{o.hidden=!box.checked;});}
+  box.addEventListener('change',sync); sync();
+})();
+</script>
+{% endblock %}

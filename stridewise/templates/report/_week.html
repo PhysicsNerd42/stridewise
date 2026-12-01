@@ -1,0 +1,29 @@
+<section id="week"><h2>This week · {{ ctx.week.phase_note }}</h2>
+<div class="grid week">
+{% for d in ctx.week.days %}
+<div class="card day {{ d.state }}">
+  <div class="h"><span>{{ d.dow }} {{ d.day.strftime("%b %d") }}</span><span>{{ d.state }}</span></div>
+  <div class="ttl">{{ d.title }}{% if "warn" in d.tags %} {{ badge("warning", "adjusted") }}{% endif %}</div>
+  {% for a in d.actual %}<div class="act">{{ a }}</div>{% endfor %}
+  {% if d.detail %}<ul>{% for x in d.detail %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+  <div>{% for t in d.tags if t != "warn" %}<span class="tag">{{ t }}</span> {% endfor %}</div>
+</div>
+{% endfor %}
+</div>
+<div class="card small" style="margin-top:12px"><ul style="margin:0;padding-left:18px">
+  {% for n in ctx.week.notes %}<li>{{ n }}</li>{% endfor %}
+  {% if group_line %}<li>{{ group_line }}</li>{% endif %}
+  <li>Check in each morning with the {% if static_site|default(false) %}Check in{% else %}<a href="/checkin">Check in</a>{% endif %} button (30 seconds). A reported cold overrides the sensors.</li>
+  <li>{{ schedule_line }}</li>
+</ul></div>
+<h3>Plan vs actual (recent weeks)</h3>
+<p class="intro">Each week's target is recomputed from what was known at the start of that week. If a normal week ends under 80%, the next week's target holds instead of stepping up.</p>
+{% if review %}
+{% call table(["Week of", "Target " ~ u.dist, "Ran " ~ u.dist, "Runs", "Long run " ~ u.dist ~ " (done / target)", "Strength", "vs prev wk", "Verdict"]) %}
+{% for w in review %}
+<tr><td>{{ w.week }}</td><td>{{ num(w.target) }}</td><td><span class="pv2">{{ num(w.actual) }}{{ meter(w.meter) }}</span></td>
+<td>{{ num(w.runs) }}</td><td>{{ num(w.long) }}</td><td>{{ num(w.strength) }}</td><td>{{ num(w.ramp) }}</td><td>{{ badge(w.level, w.verdict) }}</td></tr>
+{% endfor %}
+{% endcall %}
+{% else %}{{ empty() }}{% endif %}
+</section>
