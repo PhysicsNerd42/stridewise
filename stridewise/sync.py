@@ -51,7 +51,7 @@ RANGE_ENDPOINTS: dict[str, tuple[str, Callable[[Any], Iterable[tuple[str, Any]]]
 DAILY_ENDPOINTS = {
     "food_log": "get_daily_food_logs",
     "sleep_detail": "get_daily_sleep",
-    "spo2": "get_daily_spo2",  # hourly SpO2 averages (Garmin keeps these from Jul 2026 on)
+    "spo2": "get_daily_spo2",  # hourly SpO2 averages
 }
 
 FIT_TYPES = {"running", "treadmill_running", "trail_running", "track_running", "walking",

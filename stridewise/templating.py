@@ -13,7 +13,7 @@ STATIC_DIR = PACKAGE_DIR / "static"
 env = Environment(
     loader=FileSystemLoader(TEMPLATE_DIR),
     autoescape=select_autoescape(["html"]),
-    undefined=StrictUndefined,      # a typo in a template fails the build instead of showing blank
+    undefined=StrictUndefined,      
     trim_blocks=True,
     lstrip_blocks=True,
 )

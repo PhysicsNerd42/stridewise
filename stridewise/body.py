@@ -38,13 +38,12 @@ def analyze(daily: pd.DataFrame, cfg: dict) -> BodyResult:
     goals = cfg.get("goals") or {}
     u = from_settings(cfg)
     w = daily["weight_lb"] if "weight_lb" in daily else pd.Series(dtype=float)
-    # Goals are stored in the display unit; everything here works in pounds.
-    # No weight goal set: aim to maintain the current trend (rate 0).
+
     has_goal = bool(goals.get("weight"))
     goal = u.to_lb(float(goals["weight"])) if has_goal else float(w.dropna().iloc[-1]) if w.notna().any() else 0.0
     rate_target = u.to_lb(float(goals.get("weight_loss_per_week") or 0.0)) if has_goal else 0.0
     trend = pd.DataFrame({"weight_lb": w})
-    # Hacker's-Diet style exponentially smoothed trend over logged days, forward-filled
+
     logged = w.dropna()
     if logged.empty:
         return BodyResult(trend, None, None, None, goal, rate_target, None, 0, None, None, (0, 0), 0,
@@ -64,8 +63,8 @@ def analyze(daily: pd.DataFrame, cfg: dict) -> BodyResult:
         eta = last.index[-1] + pd.Timedelta(weeks=(t_now - goal) / -use_rate)
     weigh_ins = int(w.tail(14).notna().sum())
 
-    # energy: Garmin's total burn (BMR + active). Its active estimate runs high for many people,
-    # so we cross-check with logged intake vs. trend change when logging is consistent.
+    # energy: Garmin's total burn (BMR + active). Its active estimate runs high for many people, so we cross-check with logged intake vs. trend change when logging is consistent.
+
     burn = daily["kcal_total"].tail(28).dropna() if "kcal_total" in daily else pd.Series(dtype=float)
     tdee = float(burn.mean()) if len(burn) >= 7 else None
     est_balance = None
@@ -74,7 +73,7 @@ def analyze(daily: pd.DataFrame, cfg: dict) -> BodyResult:
         full_days = intake[(intake > 1200)]
         if len(full_days) >= 14:
             est_balance = float(full_days.mean() - rate * KCAL_PER_LB / 7)
-    base_tdee = est_balance or (tdee * 0.92 if tdee else None)  # shave Garmin's typical overestimate
+    base_tdee = est_balance or (tdee * 0.92 if tdee else None)  
     kcal_target = base_tdee - rate_target * KCAL_PER_LB / 7 if base_tdee else None
 
     goal_kg = goal / LB_PER_KG

@@ -80,7 +80,7 @@ def _scale(vals, lo, hi, top=PAD, bot=H - PAD):
 
 def spark_line(s: pd.Series, color: str, unit: str = "", fmt: str = "{:.0f}", band: tuple | None = None,
                ref: float | None = None, ref_label: str = "", in_band: str | None = None, band_pad: float = 0.0) -> str:
-    """in_band: colour the line takes while inside `band` (done with a clip path, so crossings are exact).
+    """in_band: color the line takes while inside `band` (done with a clip path, so crossings are exact).
     band_pad: widen the drawn band by this many px on each side."""
     s = s.dropna()
     if len(s) < 2:

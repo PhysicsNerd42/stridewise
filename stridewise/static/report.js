@@ -1,13 +1,13 @@
-// Draw the Plotly charts using the theme colours from the CSS, and redraw them when the theme changes.
+// Draw the Plotly charts using the theme colors from the CSS, and redraw them when the theme changes.
 (function(){
  const root=document.documentElement;
  function css(v){return getComputedStyle(root).getPropertyValue(v).trim();}
- // charts.py writes a few neutral greys for the dark theme; swap them for the current theme's colours.
+ // charts.py writes a few neutral grays for the dark theme; swap them for the current theme's colors.
  const NEUTRAL={'#c3c2b7':'--text-2','#8a8984':'--muted','#1a1a19':'--surface'};
- function recolour(x,map){
+ function recolor(x,map){
   if(typeof x==='string') return map[x.toLowerCase()]||x;
-  if(Array.isArray(x)) return x.map(v=>recolour(v,map));
-  if(x&&typeof x==='object'){const o={};for(const k in x) o[k]=recolour(x[k],map);return o;}
+  if(Array.isArray(x)) return x.map(v=>recolor(v,map));
+  if(x&&typeof x==='object'){const o={};for(const k in x) o[k]=recolor(x[k],map);return o;}
   return x;
  }
  function layout(l){
@@ -31,7 +31,7 @@
   const map={};for(const [hex,v] of Object.entries(NEUTRAL)) map[hex]=css(v);
   for(const [id,f] of Object.entries(window.FIGS||{})){
    const el=document.getElementById(id);
-   if(el) Plotly.react(el,recolour(f.data,map),layout(recolour(f.layout,map)),cfg);
+   if(el) Plotly.react(el,recolor(f.data,map),layout(recolor(f.layout,map)),cfg);
   }
  }
  draw();

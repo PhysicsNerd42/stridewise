@@ -1,6 +1,6 @@
 """Plotly charts for the report. Each function takes the report Context and returns a Figure.
 
-Figures are serialised into the page and drawn by static/report.js after layout.
+Figures are serialized into the page and drawn by static/report.js after layout.
 """
 
 from __future__ import annotations

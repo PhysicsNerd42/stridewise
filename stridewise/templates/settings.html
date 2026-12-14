@@ -19,7 +19,7 @@ saved to <code>data/config.yaml</code>, and the report rebuilds as soon as you s
 {% call field("Race name", "Shown on the plan, e.g. “City Half Marathon”.") %}
 <input name="race_name" value="{{ race.get('name') or '' }}">
 {% endcall %}
-{% call field("Distance", "Used for race-time predictions. Pick Custom and enter kilometres for anything else.") %}
+{% call field("Distance", "Used for race-time predictions. Pick Custom and enter kilometers for anything else.") %}
 {{ select("race_distance", distance_options, distance) }}
 <input name="race_km" size="6" placeholder="km" value="{{ km if distance == 'custom' else '' }}">
 {% endcall %}
@@ -32,10 +32,10 @@ saved to <code>data/config.yaml</code>, and the report rebuilds as soon as you s
 </div>
 
 <div class="card"><h3 style="margin-top:0">Weekly schedule</h3>
-{% call field("Group runs", "Tick this if you run with a club, a running group or a friend on fixed days. The plan doesn't prescribe those sessions; it reads what you actually did afterwards and adjusts the rest of your week so hard days don't stack.") %}
+{% call field("Group runs", "Check this if you run with a club, a running group or a friend on fixed days. The plan doesn't prescribe those sessions; it reads what you actually did afterwards and adjusts the rest of your week so hard days don't stack.") %}
 <label><input type="checkbox" name="has_group" value="1" id="has_group"{% if has_group %} checked{% endif %}> I run with a club or group on some days</label>
 {% endcall %}
-{% call field("Running days", "Own run: the plan tells you what to run. Long run: your one long run of the week. Group run (if ticked above): a session someone else plans.") %}
+{% call field("Running days", "Own run: the plan tells you what to run. Long run: your one long run of the week. Group run (if checked above): a session someone else plans.") %}
 <div class="days">
   {% for d in days %}<div>{{ dow_long[d.dow][:3] }}{{ select("role_" ~ d.dow, roles, d.role) }}</div>{% endfor %}
 </div>
@@ -76,7 +76,7 @@ saved to <code>data/config.yaml</code>, and the report rebuilds as soon as you s
 <button class="save">Save goals</button>
 </form>
 <script>
-// Hide the "Group run" choice unless group runs are ticked.
+// Hide the "Group run" choice unless group runs are checked.
 (function(){
   const box=document.getElementById('has_group');
   function sync(){document.querySelectorAll('select[name^="role_"] option[value="group"]').forEach(o=>{o.hidden=!box.checked;});}

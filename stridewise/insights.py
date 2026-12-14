@@ -238,7 +238,7 @@ def _hrv_trend(ctx, ins: Insights) -> None:
         ins.callouts.append(Item(f"HRV below normal for {ht['days_below']} days",
                                  f"7-day average {ht['avg7']:.0f} ms vs your normal {ht['lo']:.0f}–{ht['hi']:.0f}. A drop that "
                                  "lasts several days usually means training, poor sleep, illness or other stress is "
-                                 "building up. Swap the next hard session for an easy run and prioritise sleep.", "warning", 55))
+                                 "building up. Swap the next hard session for an easy run and prioritize sleep.", "warning", 55))
 
 
 def _last_week(ctx, ins: Insights) -> None:
@@ -361,7 +361,7 @@ def _score_recovery(ctx, ins: Insights) -> None:
                            "good" if ht["status"] != "below" else "serious" if ht["days_below"] >= 5 else "warning",
                            "Single nights jump around (alcohol, a late meal, a bad night), so the 7-day average is the "
                            "one to watch. Several days below your normal range means stress is building up.",
-                           "If the 7-day average is below normal for 3 or more days, swap one hard session for an easy run and prioritise sleep."))
+                           "If the 7-day average is below normal for 3 or more days, swap one hard session for an easy run and prioritize sleep."))
 
     s14 = ctx.sleep.avg14
     if s14.get("sleep_score"):

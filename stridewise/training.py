@@ -248,7 +248,7 @@ def decoupling(runs: pd.DataFrame, store=None, min_minutes: float = 45) -> pd.Da
 
     Efficiency (speed ÷ heart rate) in the first half of the run vs the second half, after a
     10-minute warm-up. Under ~5% means your aerobic endurance covers that duration; above ~8%
-    means heart rate drifted up a lot (fitness, heat, dehydration or under-fuelling).
+    means heart rate drifted up a lot (fitness, heat, dehydration or under-fueling).
     """
     cols = ["id", "date", "name", "duration_min", "decouple_pct"]
     if runs.empty:

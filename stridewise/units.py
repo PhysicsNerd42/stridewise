@@ -41,7 +41,7 @@ class Units:
 
     @property
     def dist_long(self) -> str:
-        return "miles" if self.imperial else "kilometres"
+        return "miles" if self.imperial else "kilometers"
 
     @property
     def alt_dist(self) -> str:

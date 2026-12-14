@@ -58,7 +58,7 @@ from this data.
 | `insights.py` | Callouts, the last-24-hours list, scorecard and data-confidence rows |
 | `narrative.py` | The optional coach's note |
 | `report.py` | Builds the report page |
-| `tiles.py`, `svg.py`, `charts.py`, `theme.py` | Dashboard tiles, gauges and sparklines, Plotly charts, colours |
+| `tiles.py`, `svg.py`, `charts.py`, `theme.py` | Dashboard tiles, gauges and sparklines, Plotly charts, colors |
 | `templates/`, `static/` | Page templates, stylesheet and scripts |
 | `web.py`, `jobs.py`, `goals.py`, `templating.py` | Web server, background sync and daily schedule, Goals page rules, template setup |
 | `demo.py` | The demo runner's data |

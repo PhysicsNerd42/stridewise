@@ -4,12 +4,10 @@ This is a screening view, not a sleep study. What the Personal API gives us per 
 
 - Garmin's own "breathing variations" flag (`breathingDisruptionSeverity`: NONE / LOW / MODERATE / HIGH),
 - the night's average and single lowest SpO2 reading,
-- hourly SpO2 averages (Garmin keeps these from Jul 2026 on; no minute-level readings are exposed),
+- hourly SpO2 averages,
 - breathing-rate average / low / high.
 
-Apnea is scored by counting brief 3–4% oxygen dips per hour (ODI). Hourly averages smooth those
-dips away, so we can't compute an ODI. What hourly data *can* show is whether a low reading was
-a one-off blip (lying on the arm, loose strap) or oxygen stayed low for hours.
+Apnea is scored by counting brief 3–4% oxygen dips per hour (ODI). Hourly averages smooth those dips away, so we can't compute an ODI. What hourly data *can* show is whether a low reading was a one-off blip (lying on the arm, loose strap) or oxygen stayed low for hours.
 """
 
 from __future__ import annotations

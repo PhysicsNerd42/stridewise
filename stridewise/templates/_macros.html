@@ -53,7 +53,7 @@
 <p class="small">{{ text }}</p>
 {%- endmacro %}
 
-{#- Web pages: a labelled form row with help text under the control. -#}
+{#- Web pages: a labeled form row with help text under the control. -#}
 {% macro field(label, help) -%}
 <div class="field"><label>{{ label }}</label><div>{{ caller() }}<div class="help">{{ help }}</div></div></div>
 {%- endmacro %}

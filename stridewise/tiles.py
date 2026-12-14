@@ -1,4 +1,4 @@
-"""Data for the dashboard tiles: what each tile says and how it's coloured.
+"""Data for the dashboard tiles: what each tile says and how it's colored.
 
 Each function returns plain data (dicts and lists) plus SVG from svg.py. The layout lives in
 templates/report/_tiles.html.
@@ -34,7 +34,7 @@ def tank_level(score: float | None, status_key: str = "healthy") -> float | None
 
 
 def glow_level(now: float, prev: float | None) -> str:
-    """Glow colour: red below half, yellow/red on a real drop since yesterday, otherwise green/yellow."""
+    """Glow color: red below half, yellow/red on a real drop since yesterday, otherwise green/yellow."""
     if now < 50:
         return "critical"
     drop = (prev - now) if prev is not None else 0.0

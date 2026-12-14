@@ -1,11 +1,11 @@
-"""Colours and status icons shared by the charts, the SVG tiles, and the templates."""
+"""Colors and status icons shared by the charts, the SVG tiles, and the templates."""
 
 STATUS = {"good": "#0ca30c", "warning": "#fab219", "serious": "#ec835a", "critical": "#d03b3b", "info": "#2a78d6"}
 ICON = {"good": "✓", "warning": "!", "serious": "▲", "critical": "✕", "info": "→"}
 ACCENT = "#3987e5"
 MUTED = "#8f8e86"
 
-# chart series colours
+# chart series colors
 C = {"blue": "#2a78d6", "orange": "#eb6834", "aqua": "#1baf7a", "yellow": "#eda100",
      "magenta": "#e87ba4", "green": "#008300", "violet": "#6250d6", "red": "#e34948"}
 # Daniels zones E to R, light to dark blue
