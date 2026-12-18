@@ -20,7 +20,7 @@ class Api:
         self.pause_s = pause_s
         self._key = api_key()
         self._auth = PersonalApiAuthenticator(bearer_token_cache_file=TOKEN_CACHE)
-        self.client = GarminPersonalApiClient(self._auth.obtain_token(self._key).access_token)
+        self.client = GarminPersonalApiClient(self._token())
         self.calls = 0
 
     def close(self) -> None:
@@ -28,8 +28,23 @@ class Api:
         self._auth.close()
 
     def _refresh(self) -> None:
-        tok = self._auth.obtain_token(self._key, force_refresh=True)
-        self.client.update_bearer_token(tok.access_token)
+        self.client.update_bearer_token(self._token(force_refresh=True))
+
+    def _token(self, force_refresh: bool = False) -> str:
+        """Get a bearer token, retrying when Garmin's token service is busy, down or unreachable."""
+        delay = 5.0
+        for attempt in range(5):
+            try:
+                return self._auth.obtain_token(self._key, force_refresh=force_refresh).access_token
+            except (HttpError, requests.ConnectionError, requests.Timeout) as e:
+                status = e.status_code if isinstance(e, HttpError) else None
+                if attempt == 4 or (status is not None and status != 429 and status < 500):
+                    raise
+                log.warning("%s getting a token; retrying in %.0fs",
+                            f"HTTP {status}" if status else type(e).__name__, delay)
+                time.sleep(delay)
+                delay *= 2
+        raise AssertionError("unreachable")
 
     def call(self, fn_name: str, *args: Any, **kwargs: Any) -> Any:
         """Call a client method with retry on 401 (new token), 429 and 5xx (backoff)."""

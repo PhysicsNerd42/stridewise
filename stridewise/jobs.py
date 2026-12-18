@@ -43,6 +43,16 @@ def sync_and_build(kind: str, progress=lambda p: None) -> None:
     build_report(settings, use_ai=True)
 
 
+def error_text(e: BaseException) -> str:
+    from garmin_personal_api.errors import HttpError
+
+    if not isinstance(e, HttpError):
+        return str(e)
+    if e.status_code >= 500:
+        return f"Garmin is unavailable (HTTP {e.status_code})"
+    return f"Garmin rejected the request (HTTP {e.status_code})"
+
+
 class Jobs:
     """Runs one job at a time in a background thread and remembers how the last one went."""
 
@@ -69,7 +79,7 @@ class Jobs:
             self.last_ok, self.last_error = datetime.now(), None
         except BaseException as e:  # SystemExit from config, API errors, anything: report it, keep serving
             log.exception("%s failed", kind)
-            self.last_error = f"{kind} failed: {e}"
+            self.last_error = f"{kind.capitalize()} failed: {error_text(e)}"
         finally:
             self.running, self.progress = None, None
             self.lock.release()
