@@ -17,3 +17,4 @@ __pycache__/
 .directory
 _site/
 .ruff_cache/
+social-preview.png
